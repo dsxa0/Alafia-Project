@@ -1,31 +1,20 @@
 <?php
 session_start();
 
-
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
-    header('Location: products.php');
+if(isset($_SESSION['logged_in'])){
+    header("Location: products.php");
     exit;
 }
 
-$error = '';
+$error = "";
 
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = trim($_POST['password'] ?? '');
-
-
-    $valid_username = 'user';
-    $valid_password = 'alafia123';
-    // ---------------------------------------
-
-    if ($username === $valid_username && $password === $valid_password) {
+if($_POST){
+    if($_POST['username'] == "user" && $_POST['password'] == "alafia123"){
         $_SESSION['logged_in'] = true;
-        $_SESSION['username'] = $username;
-        header('Location: products.php');
+        header("Location: products.php");
         exit;
-    } else {
-        $error = 'اسم المستخدم أو كلمة المرور غير صحيحة. حاول مجدداً.';
+    }else{
+        $error = "اسم المستخدم أو كلمة المرور خطأ";
     }
 }
 ?>
@@ -228,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="logo-wrap">
         <img src="logoo.jpg" alt="Alafia Medical Store Logo">
-        <p>نظام إدارة المنتجات الطبية</p>
+        <p> المنتجات الطبية</p>
     </div>
 
     <div class="divider"></div>
